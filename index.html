@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expediția geografică – recapitulare</title>
+<meta name="claude:search" content="Joc de recapitulare la geografie pentru clasa a IV-a, pe echipe, în stilul unui tablou cu întrebări pe punctaje. Patru tărâmuri (orizontul local, relieful, apele și vecinii, clima și viața) au întrebări de 10, 20 și 30 de puncte; provocările aduc puteri, iar echipele urcă pe niveluri. Include tabelul cu punctaje și puteri pentru profesor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a1f);--ink:light-dark(#14262e,#e8f0f2);--mut:light-dark(#4c6470,#a9bcc4);
+--sea:light-dark(#0f5e7a,#0d4a60);--sea2:light-dark(#e3f1f6,#16303b);--line:light-dark(#cfe0e6,#24414d);
+--u1:#2f8f5b;--u2:#9a5a1f;--u3:#1f78b4;--u4:#6b8e23;--acc:#f2b705;--card:light-dark(#f4f9fb,#152830)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input{font:inherit;font-size:16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--sea);color:#fff;padding:18px 0 22px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{margin:4px 0 0;color:#d4ecf4;max-width:60ch}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{background:#ffffff22;color:#fff;padding:0 16px;font-weight:800}
+nav button[aria-pressed=true]{background:var(--acc);color:#1b1b1b}
+.view{display:none}.view.on{display:block}
+/* echipe */
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:18px 0}
+.team{background:var(--card);border-radius:16px;padding:12px 14px;border:3px solid transparent;position:relative}
+.team.act{border-color:var(--tc)}
+.team .nm{font-weight:800;color:var(--tc);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.team .xp{font-family:"Baloo 2";font-size:36px;line-height:1}
+.team .lv{font-size:14px;color:var(--mut)}
+.bar{height:8px;border-radius:9px;background:var(--line);margin:6px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--tc)}
+.pw{display:flex;flex-wrap:wrap;gap:4px;min-height:28px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;border-radius:20px;padding:2px 9px;background:var(--bg);border:1px solid var(--line)}
+.turn{font-size:13px;font-weight:800;background:var(--tc);color:#fff;border-radius:20px;padding:0 8px}
+/* tablou */
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.col h2{font-size:clamp(16px,2.2vw,22px);color:#fff;background:var(--uc);border-radius:14px 14px 4px 4px;padding:12px 10px;min-height:76px;display:flex;flex-direction:column;justify-content:center}
+.col h2 small{display:block;font:700 13px Nunito;opacity:.9;margin-top:4px}
+.cell{width:100%;margin-top:8px;min-height:64px;background:color-mix(in srgb,var(--uc) 16%,var(--bg));color:var(--ink);font:800 clamp(20px,3vw,30px) "Baloo 2";border:2px solid color-mix(in srgb,var(--uc) 45%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.cell small{font:700 12px Nunito;color:var(--mut);margin-top:3px}
+.cell:hover:not(:disabled){background:color-mix(in srgb,var(--uc) 30%,var(--bg))}
+.cell:disabled{cursor:default;opacity:.85;background:var(--card);border-style:dashed;font-size:15px;font-family:Nunito}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:14px;margin:0 0 14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.tools button,.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:0 14px;font-weight:700}
+.btn.pri{background:var(--sea);color:#fff;border-color:var(--sea)}
+@media(max-width:700px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* fereastra intrebare */
+dialog{border:0;border-radius:20px;padding:0;width:min(680px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0a1a20b0}
+.dh{background:var(--uc);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.dh b{font-family:"Baloo 2";font-size:22px}
+.db{padding:18px}
+.q{font-size:clamp(19px,2.6vw,24px);font-weight:800;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{background:var(--card);color:var(--ink);text-align:left;padding:10px 14px;font-size:18px;font-weight:700;border:2px solid var(--line)}
+.opts button.ok{background:#2f8f5b;color:#fff;border-color:#2f8f5b}
+.opts button.no{background:#c0392b;color:#fff;border-color:#c0392b}
+.opts button.gone{opacity:.25;text-decoration:line-through}
+.hint{background:color-mix(in srgb,var(--acc) 25%,var(--bg));border-radius:12px;padding:8px 12px;margin:12px 0 0;display:none}
+.pbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);align-items:center}
+.pbar span{font-size:14px;color:var(--mut);margin-right:4px}
+.pbar button{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:0 12px;font-weight:800;font-size:14px}
+.pbar button:disabled{opacity:.4;cursor:default}
+.res{margin-top:14px;font-weight:800;font-size:18px;min-height:1.5em}
+.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+/* profesor */
+.sec{padding:22px 0 10px}
+.sec h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.lead{color:var(--mut);max-width:75ch;margin:0 0 16px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:0 0 22px}
+.kp div{background:var(--card);border-radius:16px;padding:12px 14px}
+.kp b{display:block;font:800 40px/1 "Baloo 2";color:var(--sea)}
+.kp span{font-size:14px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:0 0 22px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut)}
+tr.u td{background:color-mix(in srgb,var(--uc) 14%,var(--bg));font-weight:800}
+tr.t td{font-weight:800;border-top:2px solid var(--ink)}
+.pow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:0 0 22px}
+.pow div{border-radius:16px;padding:14px;background:color-mix(in srgb,var(--uc) 14%,var(--bg));border-left:6px solid var(--uc)}
+.pow b{font-family:"Baloo 2";font-size:22px;display:block}
+.lvl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.lvl div{flex:1 1 140px;background:var(--card);border-radius:12px;padding:10px 12px;border-bottom:4px solid var(--sea)}
+.lvl b{display:block}.lvl span{font-size:14px;color:var(--mut)}
+.res-l a{color:var(--sea);font-weight:800}
+:root[data-theme=dark] .res-l a{color:#7cc6e0}
+.note{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:400;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.cell,.opts button{transition:background .15s}}
+@media print{header nav,.tools,#joc{display:none!important}#prof{display:block!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1>Expediția geografică</h1><p>Recapitulare pe echipe: tot ce am învățat la geografie până acum, în patru tărâmuri. Alege o întrebare, câștigă puncte, adună puteri și urcă în nivel.</p></div>
+  <nav><button id="tabJoc" aria-pressed="true">Jocul</button><button id="tabProf" aria-pressed="false">Punctaje și puteri</button></nav>
+</div></header>
+
+<main class="wrap">
+<section id="joc" class="view on">
+  <div class="teams" id="teams"></div>
+  <p class="legend"><span>10 p = ușor</span><span>20 p = mediu</span><span>30 p = provocare (aduce o putere)</span><span>Puterile se folosesc o singură dată.</span></p>
+  <div class="board" id="board"></div>
+  <div class="tools">
+    <button id="bNext">Următoarea echipă</button>
+    <button id="bNames">Schimbă numele echipelor</button>
+    <button id="bCount">Număr de echipe</button>
+    <button id="bReset">Joc nou</button>
+  </div>
+</section>
+
+<section id="prof" class="view">
+  <div class="sec">
+    <h2>480 de puncte în 24 de activități, 8 puteri de câștigat</h2>
+    <p class="lead">Tabelul de mai jos arată materia recapitulată pe unități, punctajul fiecărei activități și puterea pe care o aduce. Fiecare tărâm are 2 întrebări ușoare (10 p), 2 medii (20 p) și 2 provocări (30 p + o putere).</p>
+    <div class="kp" id="kp"></div>
+    <h3>Activitățile pe unități</h3>
+    <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Activitate</th><th>Ce verifică</th><th>Răspuns</th><th>Puncte</th><th>Putere</th></tr></thead><tbody></tbody></table></div>
+    <h3>Puterile</h3>
+    <p class="lead">O echipă primește puterea tărâmului când răspunde corect la o provocare de 30 p. O putere se folosește o singură dată, la o întrebare a echipei, înainte de a răspunde.</p>
+    <div class="pow" id="pow"></div>
+    <h3>Nivelurile echipelor</h3>
+    <div class="lvl" id="lvl"></div>
+    <h3>Materiale din care vine recapitularea</h3>
+    <ul class="res-l">
+      <li><a href="https://claude.ai/artifact/Brk6rFZX1zVq8iPb6dAifb">Test de evaluare – Orizontul local și cel apropiat</a></li>
+      <li><a href="https://claude.ai/artifact/QnbQtwpavx4zf1Qg4LQAQG">Harta fizică a României</a> (relief, ape, vecini, granițe, hărți mute)</li>
+      <li><a href="https://claude.ai/artifact/SQgJ7RrmNzL2aate4QRg6r">Dunărea: de la izvor la vărsare</a></li>
+      <li><a href="https://claude.ai/artifact/2BhC39x9eCCYxf5Jg4NRUu">Fișă de lucru – Clima, solurile, vegetația și animalele României</a></li>
+    </ul>
+    <p class="note">Structura de puteri, punctaje și niveluri este o propunere și poate fi înlocuită cu cea folosită la clasă.</p>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg">
+  <div class="dh" id="dh"><b id="dTitle"></b><span id="dPts"></span></div>
+  <div class="db">
+    <p class="q" id="dQ"></p>
+    <div class="opts" id="dOpts"></div>
+    <p class="hint" id="dHint"></p>
+    <div class="pbar" id="dPow"></div>
+    <div class="res" id="dRes" aria-live="polite"></div>
+    <div class="foot"><button class="btn" id="dSkip">Nimeni nu răspunde</button><button class="btn pri" id="dClose">Închide</button></div>
+  </div>
+</dialog>
+
+<dialog id="dlgNames">
+  <div class="dh" style="--uc:var(--sea)"><b>Echipele</b></div>
+  <form class="db" id="fNames" method="dialog"><div id="nameInputs" style="display:grid;gap:8px"></div>
+  <div class="foot"><button class="btn pri" type="submit">Salvează</button></div></form>
+</dialog>
+
+<script>
+{
+const UNITS=[
+ {id:'u1',name:'Orizontul local și cel apropiat',sub:'orientare, plan, scară, elemente naturale și antropice',c:'var(--u1)',
+  power:{id:'busola',name:'Busola',what:'Elimină o variantă greșită.'},
+  q:[
+  {p:10,t:'Ușor',q:'În ce parte a orizontului răsare Soarele?',o:['la est','la vest','la nord'],a:0,h:'Gândește-te unde vezi Soarele dimineața, când vii la școală.',w:'punctele cardinale'},
+  {p:10,t:'Ușor',q:'Ce instrument are un ac magnetic care arată mereu nordul?',o:['termometrul','busola','rigla'],a:1,h:'Îl folosesc exploratorii ca să nu se rătăcească.',w:'instrumente de orientare'},
+  {p:20,t:'Mediu',q:'La amiază, umbra unui copac este îndreptată spre:',o:['sud','est','nord'],a:2,h:'La amiază Soarele este la sud. Umbra cade în partea opusă.',w:'orientarea după Soare și umbră'},
+  {p:20,t:'Mediu',q:'Care dintre acestea este un element creat de om (antropic)?',o:['izvorul','podul','dealul'],a:1,h:'Natura nu construiește drumuri peste ape.',w:'elemente naturale și antropice'},
+  {p:30,t:'Provocare',q:'Pe hartă, între două sate sunt 5 cm. Scara arată că 1 cm înseamnă 3 km. Cât este distanța reală?',o:['8 km','15 km','2 km'],a:1,h:'Fiecare centimetru valorează 3 km. Înmulțește.',w:'calculul distanței cu scara hărții'},
+  {p:30,t:'Provocare',q:'Cum se numește un râu care se varsă în alt râu?',o:['izvor','afluent','luncă'],a:1,h:'Râul Olt se varsă în Dunăre, deci este... al Dunării.',w:'termeni despre ape'}]},
+ {id:'u2',name:'Relieful României',sub:'Carpați, dealuri și podișuri, câmpii, Delta Dunării',c:'var(--u2)',
+  power:{id:'scut',name:'Scutul Carpaților',what:'Dă echipei o a doua încercare dacă greșește.'},
+  q:[
+  {p:10,t:'Ușor',q:'Cu ce culoare sunt reprezentate câmpiile pe harta fizică?',o:['maro','verde','albastru'],a:1,h:'Culoarea ierbii de pe întinderile joase.',w:'legenda hărții fizice'},
+  {p:10,t:'Ușor',q:'Cum se numesc munții din România?',o:['Alpi','Carpați','Balcani'],a:1,h:'Formează un arc în mijlocul țării.',w:'unitățile majore de relief'},
+  {p:20,t:'Mediu',q:'Care este cel mai înalt vârf din România?',o:['Moldoveanu','Ceahlău','Omu'],a:0,h:'Se află în Munții Făgăraș și are 2544 m.',w:'cel mai înalt vârf'},
+  {p:20,t:'Mediu',q:'Ce podiș se află în centrul țării, înconjurat de Carpați?',o:['Podișul Moldovei','Podișul Dobrogei','Podișul Transilvaniei'],a:2,h:'Este „în inima” arcului carpatic.',w:'dealuri și podișuri'},
+  {p:30,t:'Provocare',q:'Munții Făgăraș fac parte din grupa:',o:['Carpaților Orientali','Carpaților Meridionali','Carpaților Occidentali'],a:1,h:'Grupa cu cei mai înalți munți, în sudul arcului.',w:'grupele Carpaților'},
+  {p:30,t:'Provocare',q:'Ce formă de relief, cea mai nouă și cea mai joasă din țară, se formează la vărsarea Dunării?',o:['Delta Dunării','Câmpia de Vest','Podișul Getic'],a:0,h:'Aici trăiesc pelicanii.',w:'treptele de relief'}]},
+ {id:'u3',name:'Apele, vecinii și granițele',sub:'Dunărea, râuri, lacuri, Marea Neagră, țări vecine',c:'var(--u3)',
+  power:{id:'val',name:'Valul Dunării',what:'Dublează punctele la întrebarea la care este folosit.'},
+  q:[
+  {p:10,t:'Ușor',q:'Ce mare se află la estul României?',o:['Marea Neagră','Marea Mediterană','Marea Baltică'],a:0,h:'Numele ei este o culoare.',w:'granița maritimă'},
+  {p:10,t:'Ușor',q:'Ce fluviu formează cea mai mare parte a graniței de sud a României?',o:['Prutul','Mureșul','Dunărea'],a:2,h:'Trece prin 10 țări și se varsă în Marea Neagră.',w:'Dunărea'},
+  {p:20,t:'Mediu',q:'Râul Prut formează granița României cu:',o:['Republica Moldova','Ungaria','Bulgaria'],a:0,h:'Țara vecină din est.',w:'vecinii României'},
+  {p:20,t:'Mediu',q:'Care dintre acestea NU este un braț al Dunării în deltă?',o:['Chilia','Oltul','Sulina'],a:1,h:'Brațele sunt Chilia, Sulina și Sfântu Gheorghe.',w:'brațele Dunării'},
+  {p:30,t:'Provocare',q:'Câte țări vecine are România?',o:['patru','cinci','șase'],a:1,h:'Ucraina, Republica Moldova, Bulgaria, Serbia, Ungaria.',w:'vecinii României'},
+  {p:30,t:'Provocare',q:'Unde izvorăște Dunărea?',o:['în Munții Carpați','în Munții Pădurea Neagră din Germania','în Munții Alpi din Elveția'],a:1,h:'Am pornit călătoria pe hartă dintr-o pădure cu nume de culoare.',w:'traseul Dunării'}]},
+ {id:'u4',name:'Clima, solurile, vegetația și animalele',sub:'climă, vânturi, soluri, păduri, animale ocrotite',c:'var(--u4)',
+  power:{id:'lupa',name:'Lupa naturalistului',what:'Arată un indiciu la întrebare.'},
+  q:[
+  {p:10,t:'Ușor',q:'Ce climă are România?',o:['temperat-continentală','tropicală','polară'],a:0,h:'Are patru anotimpuri.',w:'clima României'},
+  {p:10,t:'Ușor',q:'Cum se numește vântul rece care bate iarna dinspre est și aduce viscol?',o:['Austrul','Föhnul','Crivățul'],a:2,h:'Bate mai ales în Moldova, Bărăgan și Dobrogea.',w:'vânturile'},
+  {p:20,t:'Mediu',q:'Care sunt cele mai fertile soluri din România?',o:['solurile de munte','cernoziomurile','aluviunile'],a:1,h:'Sunt negre și se găsesc în câmpii.',w:'solurile'},
+  {p:20,t:'Mediu',q:'Molidul, bradul și pinul formează pădurile de:',o:['foioase','conifere','amestec'],a:1,h:'Au frunze ca acele, mereu verzi.',w:'vegetația'},
+  {p:30,t:'Provocare',q:'Unde trăiește capra-neagră, animal ocrotit de lege?',o:['în stepă','în Delta Dunării','pe vârfurile munților'],a:2,h:'Sare din stâncă în stâncă, sus de tot.',w:'animalele și ocrotirea lor'},
+  {p:30,t:'Provocare',q:'Vegetația se schimbă de la câmpie până pe vârful muntelui. Cum spunem că este?',o:['etajată','uniformă','tropicală'],a:0,h:'Ca etajele unui bloc, una peste alta.',w:'etajarea vegetației'}]}
+];
+const LEVELS=[{n:'Explorator',x:0},{n:'Cercetaș',x:40},{n:'Cartograf',x:80},{n:'Geograf',x:120},{n:'Maestru al hărții',x:160}];
+const POW=Object.fromEntries(UNITS.map(u=>[u.power.id,{...u.power,c:u.c}]));
+const TCOL=['#d35400','#8e44ad','#16a085','#c0392b','#2c6fbb','#7d6608'];
+const KEY='expeditia-geo-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let S;
+function fresh(n){return{teams:Array.from({length:n},(_,i)=>({name:'Echipa '+(i+1),xp:0,pw:{}})),done:{},turn:0}}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.teams)S=fresh(4)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function level(x){let l=LEVELS[0],i=0;LEVELS.forEach((v,k)=>{if(x>=v.x){l=v;i=k}});return{l,i,nx:LEVELS[i+1]}}
+
+function renderTeams(){
+  $('#teams').innerHTML=S.teams.map((t,i)=>{
+    const {l,nx}=level(t.xp);const pct=nx?Math.round((t.xp-l.x)/(nx.x-l.x)*100):100;
+    const pw=Object.entries(t.pw).filter(([,n])=>n>0).map(([k,n])=>`<span class="chip" style="border-color:${POW[k].c}">${esc(POW[k].name)}${n>1?' ×'+n:''}</span>`).join('')||'<span class="lv">Nicio putere încă</span>';
+    return `<div class="team${i===S.turn?' act':''}" style="--tc:${TCOL[i]}"><div class="nm"><span>${esc(t.name)}</span>${i===S.turn?'<span class="turn">la rând</span>':''}</div>
+    <div class="xp">${t.xp} p</div><div class="lv">Nivel: <b>${l.n}</b>${nx?` · încă ${nx.x-t.xp} p până la ${nx.n}`:''}</div>
+    <div class="bar"><i style="width:${pct}%"></i></div><div class="pw">${pw}</div></div>`}).join('');
+}
+function renderBoard(){
+  $('#board').innerHTML=UNITS.map(u=>`<div class="col" style="--uc:${u.c}"><h2>${u.name}<small>Putere: ${u.power.name}</small></h2>${
+    u.q.map((q,k)=>{const d=S.done[u.id+k];
+      if(d)return `<button class="cell" disabled style="${d.t!=null?'border-color:'+TCOL[d.t]:''}">${d.t!=null?esc(S.teams[d.t]?.name||'')+' +'+d.p:'fără puncte'}</button>`;
+      return `<button class="cell" data-u="${u.id}" data-k="${k}">${q.p}<small>${q.t}</small></button>`}).join('')}</div>`).join('');
+}
+function render(){renderTeams();renderBoard();save()}
+
+/* intrebare */
+let cur=null;
+function open(uid,k){
+  const u=UNITS.find(x=>x.id===uid),q=u.q[k];
+  cur={u,q,k,tries:1,x2:false,gone:[],over:false,team:S.turn};
+  $('#dlg').style.setProperty('--uc',u.c);
+  $('#dTitle').textContent=u.name;
+  $('#dQ').textContent=q.q;
+  $('#dHint').style.display='none';$('#dHint').textContent='Indiciu: '+q.h;
+  $('#dRes').textContent='Răspunde: '+S.teams[S.turn].name;
+  drawQ();$('#dlg').showModal();
+}
+function ptsLabel(){return (cur.q.p*(cur.x2?2:1))+' p'+(cur.x2?' (dublu)':'')+(cur.q.p===30?' + '+cur.u.power.name:'')}
+function drawQ(){
+  $('#dPts').textContent=ptsLabel();
+  $('#dOpts').innerHTML=cur.q.o.map((o,i)=>`<button data-i="${i}" class="${cur.gone.includes(i)?'gone':''}" ${cur.gone.includes(i)||cur.over?'disabled':''}>${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('');
+  const t=S.teams[cur.team];
+  const used=k=>cur['u_'+k];
+  $('#dPow').innerHTML='<span>Puterile echipei:</span>'+Object.keys(POW).map(k=>{const n=t.pw[k]||0;return n>0?`<button data-p="${k}" ${cur.over||used(k)?'disabled':''} title="${esc(POW[k].what)}">${esc(POW[k].name)}</button>`:''}).join('')+(Object.values(t.pw).some(n=>n>0)?'':'<span>niciuna încă</span>');
+  $('#dSkip').style.display=cur.over?'none':'';
+}
+function usePow(k){
+  const t=S.teams[cur.team];if(!(t.pw[k]>0)||cur['u_'+k])return;
+  if(k==='busola'){const w=cur.q.o.map((_,i)=>i).filter(i=>i!==cur.q.a&&!cur.gone.includes(i));if(!w.length)return;cur.gone.push(w[0])}
+  if(k==='lupa')$('#dHint').style.display='block';
+  if(k==='val')cur.x2=true;
+  if(k==='scut')cur.tries++;
+  t.pw[k]--;cur['u_'+k]=1;
+  $('#dRes').textContent='Folosit: '+POW[k].name+'. '+POW[k].what;
+  drawQ();renderTeams();save();
+}
+function answer(i){
+  if(cur.over)return;
+  const btns=[...$('#dOpts').children];
+  if(i===cur.q.a){
+    const pts=cur.q.p*(cur.x2?2:1),t=S.teams[cur.team];t.xp+=pts;
+    let msg='Corect! +'+pts+' p pentru '+t.name+'.';
+    if(cur.q.p===30){t.pw[cur.u.power.id]=(t.pw[cur.u.power.id]||0)+1;msg+=' Ați câștigat puterea „'+cur.u.power.name+'”!'}
+    finish(cur.team,pts);btns[i].className='ok';$('#dRes').textContent=msg;
+  }else{
+    cur.tries--;cur.gone.push(i);
+    if(cur.tries>0){drawQ();[...$('#dOpts').children][i].className='no';$('#dRes').textContent='Greșit, dar Scutul Carpaților vă mai dă o încercare.';return}
+    finish(null,0);drawQ();const nb=[...$('#dOpts').children];nb[i].className='no';nb[cur.q.a].className='ok';
+    $('#dRes').textContent='Nu este corect. Răspunsul bun: '+cur.q.o[cur.q.a]+'.';return;
+  }
+  drawQ();[...$('#dOpts').children][i].className='ok';
+}
+function finish(team,p){cur.over=true;S.done[cur.u.id+cur.k]={t:team,p};S.turn=(S.turn+1)%S.teams.length;render()}
+
+$('#board').addEventListener('click',e=>{const b=e.target.closest('.cell[data-u]');if(b)open(b.dataset.u,+b.dataset.k)});
+$('#dOpts').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b&&!b.disabled)answer(+b.dataset.i)});
+$('#dPow').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b&&!b.disabled)usePow(b.dataset.p)});
+$('#dClose').addEventListener('click',()=>$('#dlg').close());
+$('#dSkip').addEventListener('click',()=>{if(cur.over)return;finish(null,0);drawQ();const nb=[...$('#dOpts').children];nb[cur.q.a].className='ok';$('#dRes').textContent='Răspunsul bun: '+cur.q.o[cur.q.a]+'.'});
+$('#bNext').addEventListener('click',()=>{S.turn=(S.turn+1)%S.teams.length;render()});
+let resetArm=0;
+$('#bReset').addEventListener('click',e=>{if(!resetArm){resetArm=1;e.target.textContent='Sigur? Apasă din nou';setTimeout(()=>{resetArm=0;e.target.textContent='Joc nou'},3000);return}
+  const names=S.teams.map(t=>t.name);S=fresh(S.teams.length);S.teams.forEach((t,i)=>t.name=names[i]);resetArm=0;e.target.textContent='Joc nou';render()});
+$('#bCount').addEventListener('click',()=>{const n=S.teams.length%6+1<2?2:S.teams.length%6+1;
+  while(S.teams.length<n)S.teams.push({name:'Echipa '+(S.teams.length+1),xp:0,pw:{}});
+  while(S.teams.length>n)S.teams.pop();if(S.turn>=n)S.turn=0;
+  Object.values(S.done).forEach(d=>{if(d.t!=null&&d.t>=n)d.t=null});render()});
+$('#bCount').title='Schimbă între 2 și 6 echipe';
+$('#bNames').addEventListener('click',()=>{$('#nameInputs').innerHTML=S.teams.map((t,i)=>`<label>Echipa ${i+1} <input id="tn${i}" value="${esc(t.name)}" maxlength="30" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></label>`).join('');$('#dlgNames').showModal()});
+$('#fNames').addEventListener('submit',()=>{S.teams.forEach((t,i)=>{const v=$('#tn'+i).value.trim();if(v)t.name=v});render()});
+
+/* tab-uri */
+function show(p){const j=p!=='punctaje';$('#joc').classList.toggle('on',j);$('#prof').classList.toggle('on',!j);$('#tabJoc').setAttribute('aria-pressed',j);$('#tabProf').setAttribute('aria-pressed',!j)}
+$('#tabJoc').addEventListener('click',()=>{location.hash='joc';show('joc')});
+$('#tabProf').addEventListener('click',()=>{location.hash='punctaje';show('punctaje')});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* pagina profesorului */
+const tot=UNITS.reduce((s,u)=>s+u.q.reduce((a,q)=>a+q.p,0),0);
+$('#kp').innerHTML=[[UNITS.length,'unități recapitulate'],[UNITS.reduce((s,u)=>s+u.q.length,0),'activități (întrebări)'],[tot,'puncte în total'],[UNITS.reduce((s,u)=>s+u.q.filter(q=>q.p===30).length,0),'puteri de câștigat']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+$('#tbl tbody').innerHTML=UNITS.map((u,ui)=>{const st=u.q.reduce((a,q)=>a+q.p,0);
+  return `<tr class="u" style="--uc:${u.c}"><td colspan="3">Unitatea ${ui+1}. ${u.name} <span style="font-weight:400">(${u.sub})</span></td><td>${st} p</td><td>${u.power.name}</td></tr>`+
+  u.q.map((q,k)=>`<tr><td>${ui+1}.${k+1} ${q.t}</td><td>${esc(q.w)}</td><td>${esc(q.o[q.a])}</td><td>${q.p} p</td><td>${q.p===30?esc(u.power.name):''}</td></tr>`).join('')}).join('')+
+  `<tr class="t"><td colspan="3">Total</td><td>${tot} p</td><td>8 puteri</td></tr>`;
+$('#pow').innerHTML=UNITS.map(u=>`<div style="--uc:${u.c}"><b>${u.power.name}</b>${u.power.what}<br><span class="note">Se câștigă la provocările din: ${u.name}</span></div>`).join('');
+$('#lvl').innerHTML=LEVELS.map((l,i)=>`<div><b>${i+1}. ${l.n}</b><span>de la ${l.x} p</span></div>`).join('');
+
+load();render();show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
